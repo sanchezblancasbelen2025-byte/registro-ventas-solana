@@ -165,10 +165,16 @@ pub mod registro {
 pub enum Errores {
     #[msg("Error, no eres el owner del registro")]
     NoOwner,
+
     #[msg("Error, la venta no esta en el historial del cliente")]
     NoSKU,
-    #[msg("No se puede eliminar un cliente que tiene ventas asociadas")]
-ClienteConVentas,
+
+    #[msg("No se puede eliminar un cliente que tiene ventas registradas")]
+    ClienteConVentas,
+
+    #[msg("El cliente no esta registrado")]
+    ClienteNoRegistrado,
+}
 }
 
 /////////////////////////// CUENTAS ///////////////////////////
@@ -337,30 +343,27 @@ pub struct ModificarVenta<'info> {
     pub venta: Account<'info, Venta>,
 }
 
-/////////////////////////// Eliminar Venta ///////////////////////////
-/// Instruccion: hacer_devolucion -> cierra la cuenta
+/////////////////////////// Eliminar Cliente ///////////////////////////
+/// Instruccion: eliminar_cliente
 
 #[derive(Accounts)]
-#[instruction(id_cliente: u16, sku: String)]
-pub struct EliminarVenta<'info> {
+#[instruction(id_cliente: u16)]
+pub struct EliminarCliente<'info> {
     #[account(mut)]
-    pub owner: Signer<'info>, // mut: recibe el rent de la cuenta cerrada
+    pub owner: Signer<'info>,
 
-    #[account(has_one = owner @ Errores::NoOwner)]
-    pub registro: Account<'info, Registro>, // Sin mut: el registro no cambia en una devolucion
-
-    #[account(
-        mut,
-        seeds = [b"cliente", registro.key().as_ref(), id_cliente.to_le_bytes().as_ref()],
-        bump
-    )]
-    pub cliente: Account<'info, Cliente>,
+    #[account(mut, has_one = owner @ Errores::NoOwner)]
+    pub registro: Account<'info, Registro>,
 
     #[account(
         mut,
         close = owner,
-        seeds = [b"venta", cliente.key().as_ref(), sku.as_bytes()],
+        seeds = [
+            b"cliente",
+            registro.key().as_ref(),
+            id_cliente.to_le_bytes().as_ref()
+        ],
         bump
     )]
-    pub venta: Account<'info, Venta>,
+    pub cliente: Account<'info, Cliente>,
 }
