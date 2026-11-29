@@ -62,7 +62,7 @@ Esto confirma que el código pudo compilar correctamente.
 
 `GLoMvawgu7S665HBaVqnvh32cwHkH5T5dVbsCfHa3Scb`
 
-**Estado del despliegue:** Pendiente de desplegar y verificar en Devnet.
+**Estado del despliegue:** Desplegado y verificado correctamente en Solana Devnet..
 
 ## Evidencias
 
