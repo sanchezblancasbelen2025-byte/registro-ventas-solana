@@ -1,6 +1,6 @@
 use anchor_lang::prelude::*;
 
-declare_id!("");
+declare_id!("GLoMvawgu7S665HBaVqnvh32cwHkH5T5dVbsCfHa3Scb");
 
 #[program]
 pub mod registro {
