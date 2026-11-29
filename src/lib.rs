@@ -127,6 +127,36 @@ pub mod registro {
         );
 
         Ok(())
+            /////////////////////////// Eliminar Cliente ///////////////////////////
+    pub fn eliminar_cliente(
+        context: Context<EliminarCliente>,
+        _id_cliente: u16,
+    ) -> Result<()> {
+        let cliente_key = context.accounts.cliente.key();
+
+        require!(
+            context.accounts.cliente.compras == 0
+                && context.accounts.cliente.historial.is_empty(),
+            Errores::ClienteConVentas
+        );
+
+        let registro = &mut context.accounts.registro;
+
+        let posicion = registro
+            .clientes
+            .iter()
+            .position(|key| *key == cliente_key)
+            .ok_or(error!(Errores::ClienteNoRegistrado))?;
+
+        registro.clientes.remove(posicion);
+
+        msg!(
+            "Cliente con id: {} eliminado correctamente",
+            context.accounts.cliente.id_cliente
+        );
+
+        Ok(())
+    }
     }
 }
 
@@ -137,6 +167,8 @@ pub enum Errores {
     NoOwner,
     #[msg("Error, la venta no esta en el historial del cliente")]
     NoSKU,
+    #[msg("No se puede eliminar un cliente que tiene ventas asociadas")]
+ClienteConVentas,
 }
 
 /////////////////////////// CUENTAS ///////////////////////////
