@@ -1,62 +1,74 @@
 # Registro de Ventas en Solana con PDAs
 
-![banner](./images/banner.jpg)
+## Descripción del proyecto
 
-CRUD básico de un Solana Program desarrollado con Rust y Anchor desde el Solana Playground. 
+Este proyecto consiste en un sistema de registro de ventas desarrollado en Solana utilizando Rust, Anchor y Program Derived Addresses (PDAs).
 
-Puedes comenzar dándole Fork a este repositorio (abajo te explicamos como 👇), **hemos preparado un entorno de codespaces listo para que no tengas que instalar nada**, solo déjate llevar por la fluidez de los ejercicios y temas desarrollados especialmente para ti. 
+Su función principal es permitir el registro de un negocio, la administración de clientes y el control de las ventas realizadas.
 
-Asegúrate de clonar este repositorio a tu cuenta usando el botón **`Fork`**.
+## Objetivo
 
-![fork](./images/fork.png)
+Desarrollar un programa que permita organizar la información de un negocio mediante cuentas en la blockchain de Solana, utilizando PDAs para almacenar y relacionar los datos del registro, los clientes y las ventas.
 
-## Importando el proyecto 
+## Tecnologías utilizadas
 
-Ya con el repositorio en tu cuenta lo siguiente que debes hacer copiar el `enlace de tu repositorio`, lo que se puede hacer directamente desdel navegador:
+- Solana
+- Rust
+- Anchor Framework
+- Solana Playground
+- GitHub
 
-![repo](./images/repo.png)
+## Funcionalidades principales
 
-Posteriormente, lo uniremos con el siguiente enlace en nuestro navegador de preferencia:
+El programa cuenta con las siguientes instrucciones:
 
-```url
-https://beta.solpg.io/
-```
+- `crear_registro`: permite crear un registro para un negocio.
+- `crear_cliente`: permite agregar clientes al registro.
+- `registrar_venta`: permite guardar una venta asociada a un cliente.
+- `hacer_devolucion`: permite realizar una devolución.
+- `cambiar_monto`: permite modificar el monto de una venta.
+- `eliminar_cliente`: permite eliminar un cliente cuando cumple con las condiciones establecidas.
 
-Lo que nos dará algo parecido a:
+## Mejora implementada
 
-![url](./images/url.png)
+Se agregó la instrucción `eliminar_cliente` como una mejora al funcionamiento original del proyecto.
 
-Puedes importar directamenet el proyecto al `Solana Playground` dando clic al siguiente enlace 👇:
+Esta modificación permite eliminar un cliente únicamente cuando no tiene compras registradas ni información en su historial de ventas.
 
-[ 🔗 Importar repositorio al Playground ](https://beta.solpg.io/https://github.com/WayLearnLatam/Registro-Ventas-Solana-PDA)
+Antes de realizar la eliminación, el programa comprueba que se cumplan ambas condiciones. Si el cliente todavía tiene ventas registradas, la operación se rechaza y muestra el error correspondiente.
 
-Al pulsar enter seremos enviados al `Solana Playground` con nuestro proyecto abierto:
+También se actualiza la lista de clientes del registro para mantener la información organizada.
 
-![pg](./images/pg.png)
+### Validaciones agregadas
 
-Para guardarlo solo damos clic en el boton `import` y asignamos un nombre:
+- `ClienteConVentas`: se genera cuando se intenta eliminar un cliente que todavía tiene ventas registradas.
+- `ClienteNoRegistrado`: se genera cuando el cliente no se encuentra dentro del registro.
 
-![import](./images/import.png)
+## Compilación
 
-## Preparacion del entorno
+El programa fue compilado utilizando Solana Playground.
 
-Primero conectaremos el entorno con la devnet, lo que tambien procederá a la creación de una wallet. Para eso daremos clic en donde dice **Not Conected**:
+El resultado obtenido fue:
 
-![playground1](./images/playground1.png)
+`Build successful`
 
-Saldrá la siguiente ventana donde daremos en el botón **Continue**:
+Esto confirma que el código pudo compilar correctamente.
 
-![wallet](./images/wallet.png)
+## Red y despliegue
 
-Como resultado se mostrará la siguiente información:
+**Red prevista:** Solana Devnet.
 
-![status](./images/status.png)
+**Program ID generado:**
 
-* En verde: el estado de la conexión y el entorno al que se encuentra conectado
+`GLoMvawgu7S665HBaVqnvh32cwHkH5T5dVbsCfHa3Scb`
 
-* En amarillo: la la dirección de la wallet conectada
+**Estado del despliegue:** Pendiente de desplegar y verificar en Devnet.
 
-* En azul: la cantidad de tokens en la wallet
+## Evidencias
 
-> ℹ️ ¿Quieres ver el ejemplo de un "Hola Mundo" en Solana?. Da clic aquí: 👉 [Ver Ejemplo](https://github.com/WayLearnLatam/Solana-starter-kit/tree/1fc6349ba63375a3fe223d8d56911bc64765459b/build-deploy)
+En este apartado se agregarán capturas de pantalla que permitan comprobar:
 
+- La compilación exitosa del programa.
+- El despliegue en Solana Devnet.
+- El registro de clientes y ventas.
+- La validación que impide eliminar clientes que tienen ventas registradas.
